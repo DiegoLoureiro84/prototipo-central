@@ -1457,9 +1457,13 @@ input.money,.input:has(.pre) input,input[placeholder="0,00"]{text-align:right;fo
 .sys .si .ic,.sys .si svg,.sys:hover .si .ic{color:var(--green-strong)!important}
 .btn[data-open-doc="ne"]:not(.btn-accent) .ic,#dPrint .ic{color:var(--green-strong)}
 
-.gov-signin{border:1px solid var(--border);background:#fff;color:var(--fg);border-radius:999px;font-weight:500}
-.gov-signin b{font-weight:800;color:var(--primary)}
-.gov-signin:hover{background:var(--light-green);border-color:var(--green-strong,#017647)}
+.gov-signin{border:0!important;background:#1351B4!important;color:#fff!important;border-radius:100em!important;height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:16.8px!important;font-weight:600!important;gap:0!important;white-space:nowrap;box-shadow:none!important;transform:none!important}
+.gov-signin b{font-weight:900;color:#fff}
+.gov-signin:hover{background-image:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16))!important;background-color:#1351B4!important;color:#fff!important}
+.gov-signin:active{background-image:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.45))!important}
+.gov-signin:hover *{color:#fff!important}
+.gov-signin:focus{outline:none}
+.gov-signin:focus-visible{outline:4px dashed #C2850C!important;outline-offset:4px!important}
 .gov-box h2{font-size:22px;margin:0 0 6px;color:var(--fg)}.gov-box .sub{margin-bottom:16px}
 .gov-step{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--readonly);font-weight:500;margin-bottom:14px}
 .spin.dark{border-color:rgba(10,26,46,.2);border-top-color:var(--primary)}
@@ -1697,7 +1701,7 @@ input.money,.input:has(.pre) input,input[placeholder="0,00"]{text-align:right;fo
       <div class="divider">outras formas de acesso</div>
       <div class="alt-grid">
         <button class="btn btn-outline" data-alt="Certificado Digital"><i data-i="usb"></i>Certificado digital</button>
-        <button class="btn gov-signin" id="govBtn" type="button" aria-label="Entrar com gov.br">Entrar com <b>gov.br</b></button>
+        <button class="btn gov-signin" id="govBtn" type="button" aria-label="Entrar com gov.br">Entrar com&nbsp;<b>gov.br</b></button>
       </div>
 
       <div class="demo-hint"><i data-i="info"></i><span>CPF de teste</span><button type="button" class="cpf-copy" id="cpfCopy" title="Clique para copiar"><span>529.982.247-25</span><i data-i="copy"></i></button><span class="dh-s">senha: 4+ caracteres</span></div>
@@ -4450,6 +4454,7 @@ const CHANGELOG=[
   {k:'cor',t:'Celular: troca de sistema, WhatsApp e ajuda no topo',f:'Até 599px o topo mostra busca, troca de sistema, notificações e usuário, com botões de 36px e o nome do município mais curto (abaixo de 375px some a pílula do exercício). WhatsApp do suporte, Abrir chamado e Me ajuda passam para o menu do usuário, só no celular. A lista de sistemas abre na largura da tela.',s:[T('Início do sistema','#central')]},
   {k:'cor',t:'Estados de item de lista e menu',f:'Selecionado: fundo verde claro #E6F8F0, texto escuro e ✓ #017647. Hover: #75C566 com texto escuro, só em aparelho com mouse. Foco de teclado: contorno 2px #017647, sem preencher. Ao abrir um menu, o foco vai para o item selecionado, nunca para o primeiro. Em tela de toque, nenhum item fica verde depois do toque.',s:[T('Seletor de unidade gestora (topo)','#central'),T('Troca de sistema (topo)','#central')]},
   {k:'cor',t:'Celular: trilha (breadcrumb) em uma linha',f:'A trilha nunca quebra linha nem divide a linha com outros botões. Se não couber, vira "… › tela de origem › tela atual" (ex.: "… › 2.12 - Liquidação › Incluir"); se ainda não couber, "… › tela atual". O nome da tela atual aparece inteiro sempre que possível. Abaixo da trilha, em linhas próprias: "Mostrar indicadores" (com texto) e depois Ações e Incluir lado a lado. Busca continua como campo na largura toda, e Filtros avançados com texto.',s:[T('Lista de empenhos','#tela/k-2.10'),T('Cronograma de desembolso (trilha longa)','#tela/k-2.2.3')]},
+  {k:'cor',t:'Botão Entrar com gov.br no padrão oficial',f:'Segue o componente Sign-in do Padrão Digital de Governo 3.7.0, tipo externo com texto (classe br-sign-in primary): fundo #1351B4, texto branco 16,8px peso 600, "gov.br" em peso 900 separado por espaço não quebrável, pílula (raio 100em), 40px de altura, 16px de respiro lateral, sem borda. Passar o mouse: camada branca 16%. Pressionar: camada branca 45%. Foco de teclado: contorno tracejado 4px #C2850C, afastado 4px (foco do padrão do governo, não o verde da Coplan). A fonte continua a do sistema (o padrão usa Rawline). Antes estava branco com texto escuro, fora do padrão. O tipo com imagem (fundo branco, borda #1351B4 e a marca gov.br) só pode ser usado com o arquivo oficial da marca, que ainda não temos.',s:[T('Login','#login')]},
   {k:'alt',t:'Painéis dos indicadores no celular',f:'Até 599px, toda tabela tem a primeira coluna fixa (nas tabelas sem seleção, a primeira coluna; nas com seleção, seleção + Número). No painel "NADs aguardando empenho", a coluna NAD tem 150px e a descrição corta em 2 linhas com "…", e cada botão Empenhar fica sempre com a NAD visível ao lado. O Fechar dos painéis vira um X de 40px no canto do título, com o rótulo "Fechar".',s:[T('Lista de empenhos, indicador A empenhar','#tela/k-2.10'),T('Lista de liquidações, indicador A liquidar','#tela/k-2.12'),T('Lista de pagamentos, fila','#tela/k-3.1.1')]},
   {k:'alt',t:'Coluna Número fixa nas listas, no celular',f:'Até 599px, a seleção e a coluna Número ficam fixas à esquerda enquanto o resto da tabela rola para o lado, com uma sombra leve na borda. O credor não fica fixo (ocuparia metade da tela). Linha selecionada e linha em confirmação mantêm a cor também na parte fixa. Flutter: DataTable não tem coluna fixa; usar duas tabelas lado a lado (fixa + rolável) com a mesma altura de linha, ou um pacote de tabela com coluna congelada.',s:[T('Lista de empenhos','#tela/k-2.10'),T('Lista de liquidações','#tela/k-2.12'),T('Lista de pagamentos','#tela/k-3.1.1')]},
   {k:'alt',t:'Avisos no celular: 3 primeiro',f:'Até 599px, a lista de avisos mostra 3, com os pendentes de ciência primeiro, e o botão "Ver todos os avisos (N)" abre o resto na mesma lista. Em todas as larguras, os pendentes de ciência vêm antes dos demais na aba Todas.',s:[T('Início do Contábil','#central'),T('Escolha de sistema','#sistemas')]},
