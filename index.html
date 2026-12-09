@@ -1571,6 +1571,18 @@ input.money,.input:has(.pre) input,input[placeholder="0,00"]{text-align:right;fo
 .row-conf .rc-t{flex:1;min-width:0}.row-conf .rc-t b{display:block;font-weight:600;font-size:14px}.row-conf .rc-t p{margin:2px 0 0;font-size:13px;color:var(--secondary-fg);white-space:normal}
 .row-conf .rc-a{display:flex;gap:8px;flex:none}
 @media (max-width:599px){.row-conf .rc-in{flex-direction:column;align-items:stretch;gap:10px;width:calc(100vw - 34px)}.row-conf .rc-a .btn{flex:1;min-height:44px}}
+
+.nv-all{display:none}
+@media (max-width:599px){
+ .notes2:not(.all) .note2.nx{display:none}
+ .notes2:not(.all) .note2:nth-child(3){border-bottom:0}
+ .nv-all{display:flex;width:100%;justify-content:center;margin-top:10px;min-height:44px}
+ .tbl-wrap .tbl :is(th,td):is(.w-chk){position:sticky;left:0;z-index:2;background:#fff}
+ .tbl-wrap .tbl :is(th,td):is(.w-chk)+:is(th,td){position:sticky;left:32px;z-index:2;background:#fff;box-shadow:6px 0 6px -6px rgba(10,26,46,.25)}
+ .tbl-wrap .tbl thead :is(th){z-index:3}
+ .tbl-wrap .tbl tbody tr.sel>td:is(.w-chk,.w-chk+td){background:var(--light-green)}
+ .tbl-wrap .tbl tbody tr.rc-target>td:is(.w-chk,.w-chk+td){background:#F4F4F5}
+}
 </style>
 </head>
 <body>
@@ -1956,17 +1968,18 @@ function noteText(n){if(n.text)return n.text;const t=noteTarget(n);if(!t)return 
   if(n.task==='pagar')return `Liquidação ${liqN(t.l)} · ${C(t.e.cred).nome} · ${R$(saldoPg(t.l))}. É a 1ª da fila cronológica.`;
   return `Empenho ${t.e.num}/${t.e.ano} · ${C(t.e.cred).nome} · ${R$(tot(t.e).aLiq)} a liquidar.`}
 function noteChip(n){return n.pend?`<span class="chip pend">Pendente de ciência</span>`:n.prio&&!n.done?prioTag(true):n.kind==='doc'?`<span class="chip soft">${ico('check')}Ciente</span>`:''}
-function noticesHTML(compact){const pend=NOTES.filter(n=>n.pend);const list=notifTab==='todas'?NOTES:pend;
+let notesAll=false;
+function noticesHTML(compact){const pend=NOTES.filter(n=>n.pend);const list=(notifTab==='todas'?NOTES:pend).map((n,i)=>[n,i]).sort((x,y)=>(y[0].pend-x[0].pend)||(x[1]-y[1])).map(x=>x[0]);
   return `<div class="${compact?'av-h':'sec-head'}"><h2>Avisos</h2><span>Clique para abrir o documento.</span></div>
     <div class="tabs" role="tablist">
       <button role="tab" class="${notifTab==='todas'?'on':''}" data-tab="todas">Todas <em>${NOTES.length}</em></button>
       <button role="tab" class="${notifTab==='pend'?'on':''}" data-tab="pend">Pendentes de ciência <em>${pend.length}</em></button>
     </div>
-    <div class="notes2 ${compact?'compact':''}">${list.length?list.map(n=>`<button class="note2 ${n.read?'':'unread'}" data-note="${n.id}">
+    <div class="notes2 ${compact?'compact':''} ${notesAll?'all':''}">${list.length?list.map((n,i)=>`<button class="note2 ${n.read?'':'unread'} ${i>=3?'nx':''}" data-note="${n.id}">
         <span class="ni">${ico(n.icon)}</span>
         <span class="nb"><b>${n.title}</b><span class="nt">${noteText(n)}</span><small>${n.from} · ${n.when}</small><span class="nc">${noteChip(n)}</span></span>
         ${ico('chevron-right')}
-      </button>`).join(''):`<div class="empty" style="border:0">${ico('bell')}<b>Nenhum aviso pendente</b>Você está em dia.</div>`}</div>`}
+      </button>`).join(''):`<div class="empty" style="border:0">${ico('bell')}<b>Nenhum aviso pendente</b>Você está em dia.</div>`}</div>${list.length>3&&!notesAll?`<button type="button" class="btn btn-outline nv-all" data-nall>Ver todos os avisos (${list.length})</button>`:''}`}
 function openNote(id){const n=NOTES.find(x=>x.id==id);if(!n)return;n.read=true;paintNotifPop();
   if(n.kind==='doc'){avisoBack=cur;return go('#aviso/'+n.id)}
   const t=noteTarget(n);if(!t)return toast('info','Nada pendente','Este item já foi tratado.');
@@ -1974,7 +1987,8 @@ function openNote(id){const n=NOTES.find(x=>x.id==id);if(!n)return;n.read=true;p
   if(n.task==='pagar'){DOC='nl:'+t.l.id;go('#tela/k-2.12/'+t.l.id+'?tl')}else{DOC=null;go('#tela/k-2.10/'+t.e.num)}}
 function wireNotices(c,again){
   $$('[data-tab]',c).forEach(b=>b.onclick=()=>{notifTab=b.dataset.tab;again()});
-  $$('[data-note]',c).forEach(b=>b.onclick=()=>openNote(b.dataset.note));}
+  $$('[data-note]',c).forEach(b=>b.onclick=()=>openNote(b.dataset.note));
+  $$('[data-nall]',c).forEach(b=>b.onclick=()=>{notesAll=true;const n=b.previousElementSibling;n.classList.add('all');b.remove();const f=$('.note2.nx',n);f&&f.focus()});}
 function paintNotifPop(){const p=$('#notifPop');if(!p)return;const un=NOTES.filter(n=>!n.read).length;
   const d=$('#notifDot');if(d){d.textContent=un;d.classList.toggle('hidden',!un)}
   p.innerHTML=`<div style="display:flex;align-items:center"><h4>Notificações</h4><button class="link" id="readAll" style="margin-left:auto;font-size:12px;padding:8px 10px">Marcar como lidas</button></div>
@@ -4407,6 +4421,8 @@ const CHANGELOG=[
   {k:'cor',t:'Celular: troca de sistema, WhatsApp e ajuda no topo',f:'Até 599px o topo mostra busca, troca de sistema, notificações e usuário, com botões de 36px e o nome do município mais curto (abaixo de 375px some a pílula do exercício). WhatsApp do suporte, Abrir chamado e Me ajuda passam para o menu do usuário, só no celular. A lista de sistemas abre na largura da tela.',s:[T('Início do sistema','#central')]},
   {k:'cor',t:'Estados de item de lista e menu',f:'Selecionado: fundo verde claro #E6F8F0, texto escuro e ✓ #017647. Hover: #75C566 com texto escuro, só em aparelho com mouse. Foco de teclado: contorno 2px #017647, sem preencher. Ao abrir um menu, o foco vai para o item selecionado, nunca para o primeiro. Em tela de toque, nenhum item fica verde depois do toque.',s:[T('Seletor de unidade gestora (topo)','#central'),T('Troca de sistema (topo)','#central')]},
   {k:'cor',t:'Celular: trilha (breadcrumb) em uma linha',f:'A trilha nunca quebra linha nem divide a linha com outros botões. Se não couber, vira "… › tela de origem › tela atual" (ex.: "… › 2.12 - Liquidação › Incluir"); se ainda não couber, "… › tela atual". O nome da tela atual aparece inteiro sempre que possível. Abaixo da trilha, em linhas próprias: "Mostrar indicadores" (com texto) e depois Ações e Incluir lado a lado. Busca continua como campo na largura toda, e Filtros avançados com texto.',s:[T('Lista de empenhos','#tela/k-2.10'),T('Cronograma de desembolso (trilha longa)','#tela/k-2.2.3')]},
+  {k:'alt',t:'Coluna Número fixa nas listas, no celular',f:'Até 599px, a seleção e a coluna Número ficam fixas à esquerda enquanto o resto da tabela rola para o lado, com uma sombra leve na borda. O credor não fica fixo (ocuparia metade da tela). Linha selecionada e linha em confirmação mantêm a cor também na parte fixa. Flutter: DataTable não tem coluna fixa; usar duas tabelas lado a lado (fixa + rolável) com a mesma altura de linha, ou um pacote de tabela com coluna congelada.',s:[T('Lista de empenhos','#tela/k-2.10'),T('Lista de liquidações','#tela/k-2.12'),T('Lista de pagamentos','#tela/k-3.1.1')]},
+  {k:'alt',t:'Avisos no celular: 3 primeiro',f:'Até 599px, a lista de avisos mostra 3, com os pendentes de ciência primeiro, e o botão "Ver todos os avisos (N)" abre o resto na mesma lista. Em todas as larguras, os pendentes de ciência vêm antes dos demais na aba Todas.',s:[T('Início do Contábil','#central'),T('Escolha de sistema','#sistemas')]},
   {k:'alt',t:'Menu de ações da linha no celular vira folha de baixo',f:'Até 599px, o menu de ações (os três pontos da linha) e os menus de Ações da tela abrem como uma folha que sobe de baixo: fundo escurecido, barrinha de arrastar, título com o registro (ex.: "Empenho 4146/2026 · credor"), botão X, opções com 48px de altura, altura pelo conteúdo até 70% da tela, rolagem dentro. Fecha arrastando para baixo, tocando fora, no X ou com Esc; o foco volta para os três pontos. Excluir não confirma dentro da folha: a folha fecha e aparece uma barra de confirmação logo abaixo da linha, com Cancelar e Excluir; Esc ou Cancelar fecham. Vale também no computador. Ação que não se aplica fica cinza e com o motivo embaixo (ex.: "Empenho já liquidado"), legível, sem transparência. De 600px para cima continua o menu atual. Flutter: showModalBottomSheet com isScrollControlled, useSafeArea e showDragHandle.',s:[T('Lista de empenhos','#tela/k-2.10'),T('Lista de liquidações','#tela/k-2.12'),T('Lista de pagamentos','#tela/k-3.1.1')]},
   {k:'alt',t:'Voltar nas telas com trilha',f:'Celular em pé (até 599px): o Voltar vira o ícone ‹ no começo da linha da trilha, 40 × 40px, com o nome no rótulo de acessibilidade; nunca fica sozinho numa linha. De 600px para cima (celular deitado, tablet, computador): botões no tamanho normal, alinhados à direita, e o Voltar com texto na mesma linha. O Voltar do sistema nunca é removido: no iPhone não existe voltar do sistema operacional.',s:[T('Visualizar empenho','#tela/k-2.10/4146'),T('Incluir liquidação','#tela/k-2.12/novo'),T('Cronograma (trilha longa)','#tela/k-2.2.3')]},
   {k:'novo',t:'Novidades da versão',f:'Esta página, no menu do usuário. Lista as mudanças por data, com as telas afetadas.',s:[T('Novidades da versão','#novidades')]}]},
