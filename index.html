@@ -1528,6 +1528,15 @@ input.money,.input:has(.pre) input,input[placeholder="0,00"]{text-align:right;fo
  .note2:hover,.fcard:hover,.sys:hover,.gov-acct:hover,.cl-tela:hover,.btn-outline:hover,.btn-gray:hover,.tbl tbody tr:hover,.kx:hover:not(.on){background:#fff!important;box-shadow:none}
  .fcard:hover .fc-i,.sys:hover .si{transform:none}
 }
+
+@media (max-width:599px){
+ .crumbs{flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden;min-width:0}
+ .crumbs .cb{white-space:nowrap;flex:none}.crumbs .cb-last{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ .crumbs .ic{flex:none}
+ .crumbs.cb-measure .cb-last{flex:none!important}
+ .crumbs.cb-collapse .cb-mid,.crumbs.cb-collapse .cb-icx{display:none}
+ .crumbs.cb-collapse .cb-mid1{font-size:0}.crumbs.cb-collapse .cb-mid1::before{content:attr(data-more);font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -4346,6 +4355,7 @@ const CHANGELOG=[
   {k:'cor',t:'Celular: cartões de favoritos sem quebra',f:'Dois por linha, todos da mesma altura. Nome em até 2 linhas; código e grupo numa linha só ("2.10 · Orçamentário"), cortados com reticências. Nunca truncar o nome no meio da primeira linha.',s:[T('Início do sistema','#central')]},
   {k:'cor',t:'Celular: troca de sistema, WhatsApp e ajuda no topo',f:'Até 599px o topo mostra busca, troca de sistema, notificações e usuário, com botões de 36px e o nome do município mais curto (abaixo de 375px some a pílula do exercício). WhatsApp do suporte, Abrir chamado e Me ajuda passam para o menu do usuário, só no celular. A lista de sistemas abre na largura da tela.',s:[T('Início do sistema','#central')]},
   {k:'cor',t:'Estados de item de lista e menu',f:'Selecionado: fundo verde claro #E6F8F0, texto escuro e ✓ #017647. Hover: #75C566 com texto escuro, só em aparelho com mouse. Foco de teclado: contorno 2px #017647, sem preencher. Ao abrir um menu, o foco vai para o item selecionado, nunca para o primeiro. Em tela de toque, nenhum item fica verde depois do toque.',s:[T('Seletor de unidade gestora (topo)','#central'),T('Troca de sistema (topo)','#central')]},
+  {k:'cor',t:'Celular: trilha (breadcrumb) em uma linha',f:'A trilha nunca quebra linha nem divide a linha com outros botões. Se não couber, vira "Contábil › … › tela atual", e o nome da tela atual aparece inteiro. Abaixo da trilha, em linhas próprias: "Mostrar indicadores" (com texto) e depois Ações e Incluir lado a lado. Busca continua como campo na largura toda, e Filtros avançados com texto.',s:[T('Lista de empenhos','#tela/k-2.10'),T('Cronograma de desembolso (trilha longa)','#tela/k-2.2.3')]},
   {k:'novo',t:'Novidades da versão',f:'Esta página, no menu do usuário. Lista as mudanças por data, com as telas afetadas.',s:[T('Novidades da versão','#novidades')]}]},
  {d:'27/11/2026',items:[
   {k:'novo',t:'Entrar com gov.br (Login Único)',f:'Botão "Entrar com gov.br" no login. Fluxo OpenID Connect com PKCE do roteiro oficial: state, nonce, code_challenge S256, troca do code no back-end, validação pelo /jwk, CPF no sub, nível em reliability_info, sessão própria e logout no gov.br ao sair. O simulador do protótipo não faz parte do produto.',s:[T('Login','#login')]}]},
@@ -4378,6 +4388,15 @@ function clBody(){const all=CHANGELOG.flatMap(v=>v.items),telas=new Set(all.flat
     <p>${it.f}</p><div class="cl-telas"><span>Telas:</span>${it.s.map(([l,r])=>`<a class="cl-tela" href="${r}">${ico('arrow-right')}${l}</a>`).join('')}</div></li>`).join('')}</ul></section>`).join('')}
   </article>`}
 function wireCl(c){$$('[data-cl]',c).forEach(i=>i.onchange=()=>{CLDONE[i.dataset.cl]=i.checked;if(!i.checked)delete CLDONE[i.dataset.cl];try{localStorage.setItem('clDone',JSON.stringify(CLDONE))}catch(e){}renderLegal('novidades')})}
+
+
+/* trilha (breadcrumb) no celular: uma linha só; se não couber, vira "Primeiro › … › Atual" */
+function prepCrumbs(root){(root||document).querySelectorAll('.crumbs:not([data-cb])').forEach(c=>{c.dataset.cb=1;const segs=[[]];[...c.childNodes].forEach(n=>{if(n.nodeType===1&&n.matches('i.ic,i[data-i]')){segs.push(n);segs.push([])}else segs[segs.length-1].push(n)});
+  c.innerHTML='';let si=0;const parts=segs.filter(x=>Array.isArray(x)),N=parts.length;
+  segs.forEach(x=>{if(Array.isArray(x)){const sp=document.createElement('span');sp.className='cb'+(si>0&&si<N-1?(si===1?' cb-mid1':' cb-mid'):'')+(si===N-1?' cb-last':'');x.forEach(n=>sp.appendChild(n));if(si===1&&N>2)sp.dataset.more='…';c.appendChild(sp);si++}else{if(si>=2&&si<=N-2)x.classList.add('cb-icx');c.appendChild(x)}})});fitCrumbs(root)}
+function fitCrumbs(root){const mob=matchMedia('(max-width:599px)').matches;(root||document).querySelectorAll('.crumbs[data-cb]').forEach(c=>{c.classList.remove('cb-collapse');if(!mob)return;c.classList.add('cb-measure');const over=c.scrollWidth>c.clientWidth+1;c.classList.remove('cb-measure');if(over)c.classList.add('cb-collapse')})}
+new MutationObserver(()=>prepCrumbs(document.getElementById('content'))).observe(document.getElementById('content'),{childList:true,subtree:true});
+addEventListener('resize',()=>fitCrumbs());
 
 /* ================= PLANEJAMENTO · Cadastros Básicos · Especificação da Receita =================
    Padrão de cadastro reutilizável: lista (busca única, agrupar, filtros inline, colunas, ordenação,
