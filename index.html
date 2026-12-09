@@ -1551,6 +1551,19 @@ input.money,.input:has(.pre) input,input[placeholder="0,00"]{text-align:right;fo
 @media (min-width:600px) and (max-width:899px){
  .page-head .actions{width:auto!important;margin-left:auto!important}.page-head .actions .btn{flex:none!important}
 }
+
+.fpop .menu-item[disabled]{opacity:1}.fpop .menu-item[disabled] b,.fpop .menu-item[disabled] .ic{color:var(--muted-fg)}.fpop .menu-item[disabled] small{color:var(--muted-fg)}
+.fsheet-bg{position:fixed;inset:0;z-index:74;background:rgba(10,26,46,.45);animation:fsfade .18s ease-out}
+.fpop.fsheet{left:0!important;right:0;bottom:0;top:auto!important;min-width:0;max-height:70vh;max-height:70dvh;display:flex;flex-direction:column;padding:0 8px calc(8px + env(safe-area-inset-bottom));border:0;border-radius:16px 16px 0 0;box-shadow:0 -8px 32px rgba(10,26,46,.18);animation:fsup .22s ease-out;transition:transform .18s ease-out}
+.fsheet .fs-grip{width:36px;height:4px;border-radius:2px;background:#C7C7CA;margin:8px auto 2px;flex:none}
+.fsheet .fs-head{display:flex;align-items:center;gap:8px;padding:6px 4px 8px 12px;border-bottom:1px solid var(--border);flex:none}
+.fsheet .fs-head b{flex:1;min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsheet .fs-x{width:40px;height:40px;display:grid;place-items:center;border-radius:var(--r-md);color:var(--secondary-fg);flex:none}
+.fsheet .fs-body{overflow-y:auto;overscroll-behavior:contain;padding-top:6px}
+.fsheet .menu-item{min-height:48px;padding:10px 12px}
+.fs-lock,.fs-lock body{overflow:hidden}
+@keyframes fsup{from{transform:translateY(100%)}to{transform:none}}@keyframes fsfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fsheet,.fsheet-bg{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -2279,10 +2292,24 @@ function status(e){const t=tot(e);if(e.anulado>=e.valor)return['Anulado','bad'];
   if(!t.P)return t.L<t.V?['Liquidado parcial','pend']:['Liquidado','prim'];return t.P<t.V?['Pago parcial','pend']:['Pago','ok']}
 
 /* ---------- popover genérico ---------- */
-function fpop(anchor,html,onReady,align='right'){closeFpop();const p=document.createElement('div');p.className='fpop';p.innerHTML=html;document.body.appendChild(p);paintIcons(p);
+let FSHEET='';
+function fpop(anchor,html,onReady,align='right'){closeFpop();const title=FSHEET;FSHEET='';const sheet=matchMedia('(max-width:599px)').matches;
+  const p=document.createElement('div');p.className='fpop'+(sheet?' fsheet':'');
+  if(sheet){const bg=document.createElement('div');bg.className='fsheet-bg';bg.onclick=closeFpop;document.body.appendChild(bg);
+    p.setAttribute('role','dialog');p.setAttribute('aria-label',title||'Opções');
+    p.innerHTML=`<div class="fs-grip" aria-hidden="true"></div><div class="fs-head"><b>${title||'Opções'}</b><button type="button" class="fs-x" aria-label="Fechar">${ico('x')}</button></div><div class="fs-body">${html}</div>`;
+    document.body.appendChild(p);paintIcons(p);$('.fs-x',p).onclick=e=>{e.stopPropagation();closeFpop()};
+    let y0=null,dy=0;const st=e=>{y0=e.touches[0].clientY;dy=0;p.style.transition='none'},mv=e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);p.style.transform=`translateY(${dy}px)`},
+      en=()=>{if(y0===null)return;y0=null;p.style.transition='';if(dy>80)closeFpop();else p.style.transform=''};
+    [$('.fs-grip',p),$('.fs-head',p)].forEach(h=>{h.addEventListener('touchstart',st,{passive:true});h.addEventListener('touchmove',mv,{passive:true});h.addEventListener('touchend',en)});
+    document.documentElement.classList.add('fs-lock');FS_RET=anchor;setTimeout(()=>{const f=$('.fs-body .menu-item:not([disabled]),.fs-body button,.fs-body input',p);(f||$('.fs-x',p)).focus({preventScroll:true})},0);
+    p.addEventListener('click',e=>e.stopPropagation());onReady&&onReady(p);return p}
+  p.innerHTML=html;document.body.appendChild(p);paintIcons(p);
   const r=anchor.getBoundingClientRect();p.style.top=Math.min(r.bottom+6,innerHeight-p.offsetHeight-8)+'px';p.style.left=Math.max(8,align==='right'?r.right-p.offsetWidth:r.left)+'px';
   p.addEventListener('click',e=>e.stopPropagation());setTimeout(()=>document.addEventListener('click',closeFpop,{once:true}),0);onReady&&onReady(p);return p}
-function closeFpop(){$$('.fpop').forEach(p=>p.remove())}
+let FS_RET=null;
+function closeFpop(){const had=$$('.fsheet').length;$$('.fpop,.fsheet-bg').forEach(p=>p.remove());document.documentElement.classList.remove('fs-lock');$$('.row-menu.open').forEach(b=>b.classList.remove('open'));if(had&&FS_RET&&document.contains(FS_RET))FS_RET.focus({preventScroll:true});FS_RET=null}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.fsheet'))closeFpop()});
 
 /* ---------- sidebar com subgrupos ---------- */
 function renderSidebar(active){
@@ -2407,7 +2434,7 @@ function renderEmpList(){
   $$('tr[data-emp]',c).forEach(tr=>tr.onclick=()=>go('#tela/k-2.10/'+tr.dataset.emp));
   $$('[data-kb]',c).forEach(b=>b.onclick=ev=>{ev.stopPropagation();rowMenu(b,E(b.dataset.kb))});
 }
-function rowMenu(btn,e){const t=tot(e),an=e.anulado>=e.valor;
+function rowMenu(btn,e){const t=tot(e),an=e.anulado>=e.valor;FSHEET=`Empenho ${e.num}/${e.ano} · ${C(e.cred).nome}`;
   fpop(btn,`<button class="menu-item" data-m="ver">${ico('eye')}Visualizar</button>
     ${!an&&t.aLiq>0?`<button class="menu-item" data-m="liq">${ico('file-check')}Liquidar</button>`:''}
     ${t.aPag>0?`<button class="menu-item" data-m="pag">${ico('banknote')}Pagar</button>`:''}
@@ -3051,7 +3078,7 @@ function signDoc(key,e,after){const [tp,id]=key.split(':');
 
 const canEdit=e=>!e.liqs.length&&e.anulado===0&&!(sigOf(e).ord||sigOf(e).cont||e.assinado);
 const editWhy=e=>e.liqs.length?'Empenho já liquidado':e.anulado?'Empenho com anulação':'Empenho já tem assinatura';
-function rowActions(b,n){const e=E(n),ed=canEdit(e),gl=e.tipo==='Global';
+function rowActions(b,n){const e=E(n),ed=canEdit(e),gl=e.tipo==='Global';FSHEET=`Empenho ${e.num}/${e.ano} · ${C(e.cred).nome}`;
   const it=(v,ic,t,sub,dis,why)=>`<button class="menu-item" data-v="${v}" ${dis?`disabled title="${why}"`:''}>${ico(ic)}<span><b>${t}</b>${sub?`<small>${dis?why:sub}</small>`:dis?`<small>${why}</small>`:''}</span></button>`;
   fpop(b,it('det','file-text','Detalhes do empenho','Todos os dados, sem a linha do tempo')+it('tl','git-commit-vertical','Linha do tempo e documentos','Fluxo completo com o PDF ao lado')+(aLiqOpen(e)?it('liq','file-check','Liquidar',`${R$(tot(e).aLiq)} a liquidar`):'')+'<hr>'+
     it('edit','pencil','Editar','',!ed,editWhy(e))+it('del','trash-2','Excluir','',!ed,editWhy(e))+it('parc','calendar-range','Parcelas do empenho','',!gl,'Só para empenho global')+it('dir','shield-check','Direito especial',''),
@@ -3136,7 +3163,7 @@ function renderEmpFull(num){const e=E(num);if(!e)return go('#tela/k-2.10');
   const openLiq=(id,k)=>{if(!k)return go('#tela/k-2.12/'+id);if(k==='pagar')return go('#tela/k-3.1.1/novo?liq='+id);if(k.startsWith('pg:'))return go('#tela/k-3.1.1/'+k.slice(3));DOC=k+':'+id;go('#tela/k-2.12/'+id+'?tl')};
   $$('tr[data-liq]',el).forEach(tr=>{tr.onclick=()=>openLiq(tr.dataset.liq);tr.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target===tr)openLiq(tr.dataset.liq)}});
   $$('[data-liqm]',el).forEach(b=>b.onclick=ev=>{ev.stopPropagation();const id=b.dataset.liqm,l=e.liqs.find(x=>x.id===id),pg=l.pg||l.pgEst;
-    const it=(k,ic,tx,sub)=>`<button class="menu-item" data-lk="${k}">${ico(ic)}<span><b>${tx}</b>${sub?`<small>${sub}</small>`:''}</span></button>`;
+    FSHEET=`Liquidação ${liqN(l)}`;const it=(k,ic,tx,sub)=>`<button class="menu-item" data-lk="${k}">${ico(ic)}<span><b>${tx}</b>${sub?`<small>${sub}</small>`:''}</span></button>`;
     fpop(b,it('','eye','Visualizar liquidação','Todos os dados, na tela 2.12')+it('nl','file-check','Nota de liquidação','Linha do tempo com o PDF')+it('nf','receipt',`${l.tipoDoc} ${l.doc}`,'Documento fiscal')+pgsOf(l).map(p=>it('pg:'+p.id,'banknote',`Pagamento ${pagNum(p)}`,pgSit(p)[0])).join('')+(saldoPg(l)>0&&liqSigned(l)?it('pagar','banknote','Pagar',`${R$(saldoPg(l))} a pagar`):''),
       p=>$$('[data-lk]',p).forEach(x=>x.onclick=ev2=>{ev2.stopPropagation();closeFpop();openLiq(id,x.dataset.lk||null)}))});
   wireTabs(el,e);}
@@ -3467,7 +3494,7 @@ function openLiqCols(anchor){const draw=()=>`<div class="col-row lock"><span>${i
 
 const canEditLiq=l=>!pgsOf(l).length&&!l.anul&&!liqSigned(l);
 const editLiqWhy=l=>pgsOf(l).length?'Liquidação com pagamento':l.anul?'Liquidação com anulação':'Nota de liquidação já assinada';
-function liqRowActions(b,id){const r=LQ(id);if(!r)return;const {l,e}=r,ed=canEditLiq(l);
+function liqRowActions(b,id){const r=LQ(id);if(!r)return;const {l,e}=r,ed=canEditLiq(l);FSHEET=`Liquidação ${liqN(l)} · ${C(e.cred).nome}`;
   const it=(v,ic,t,sub,dis,why)=>`<button class="menu-item" data-v="${v}" ${dis?`disabled title="${why}"`:''}>${ico(ic)}<span><b>${t}</b>${sub?`<small>${dis?why:sub}</small>`:dis?`<small>${why}</small>`:''}</span></button>`;
   fpop(b,it('det','eye','Visualizar','Todos os dados da liquidação')+it('tl','git-commit-vertical','Documentos','Linha do tempo com o PDF ao lado')+it('emp','file-pen-line',`Empenho ${e.num}/${e.ano}`,'Abrir o empenho desta liquidação')+pgsOf(l).map(p=>it('pg'+p.id,'banknote',`Pagamento ${pagNum(p)}`,pgSit(p)[0])).join('')+(saldoPg(l)>0&&liqSigned(l)?it('pagar','banknote','Pagar',`${R$(saldoPg(l))} a pagar`):'')+'<hr>'+
     it('edit','pencil','Editar','',!ed,editLiqWhy(l))+it('del','trash-2','Excluir','',!ed,editLiqWhy(l))+it('dir','shield-check','Direito especial','')+it('nl','printer','Imprimir nota de liquidação',''),
@@ -3965,7 +3992,7 @@ function openPgCols(anchor){const draw=()=>`<div class="col-row lock"><span>${ic
 const canEditPg=p=>!p.lanc.length&&!p.anul&&!(p.sig.ord||p.sig.tes);
 const editPgWhy=p=>p.lanc.length?'Pagamento com baixa bancária':p.anul?'Pagamento com anulação':'Ordem de pagamento já tem assinatura';
 const canBaixa=p=>!(p.anul>=p.valor)&&pgBaix(p)<pgLiqV(p)-0.005;
-function pgRowActions(b,id){const p=PG(id);if(!p)return;const {l,e}=pgLE(p),ed=canEditPg(p);
+function pgRowActions(b,id){const p=PG(id);if(!p)return;const {l,e}=pgLE(p),ed=canEditPg(p);FSHEET=`Pagamento ${pagNum(p)} · ${C(e.cred).nome}`;
   const it=(v,ic,t,sub,dis,why)=>`<button class="menu-item" data-v="${v}" ${dis?`disabled title="${why}"`:''}>${ico(ic)}<span><b>${t}</b>${sub?`<small>${dis?why:sub}</small>`:dis?`<small>${why}</small>`:''}</span></button>`;
   fpop(b,it('det','eye','Visualizar','Todos os dados do pagamento')+it('tl','git-commit-vertical','Documentos','Linha do tempo com o PDF ao lado')+it('liq','file-check',`Liquidação ${liqN(l)}`,'Abrir a liquidação paga')+it('emp','file-pen-line',`Empenho ${e.num}/${e.ano}`,'Abrir o empenho')+'<hr>'+
     it('edit','pencil','Editar','',!ed,editPgWhy(p))+it('del','trash-2','Excluir','',!ed,editPgWhy(p))+it('bx','landmark','Baixa',canBaixa(p)?'Registrar a baixa bancária':'',!canBaixa(p),'Pagamento já baixado')+it('dir','shield-check','Direito especial','')+
@@ -4370,6 +4397,7 @@ const CHANGELOG=[
   {k:'cor',t:'Celular: troca de sistema, WhatsApp e ajuda no topo',f:'Até 599px o topo mostra busca, troca de sistema, notificações e usuário, com botões de 36px e o nome do município mais curto (abaixo de 375px some a pílula do exercício). WhatsApp do suporte, Abrir chamado e Me ajuda passam para o menu do usuário, só no celular. A lista de sistemas abre na largura da tela.',s:[T('Início do sistema','#central')]},
   {k:'cor',t:'Estados de item de lista e menu',f:'Selecionado: fundo verde claro #E6F8F0, texto escuro e ✓ #017647. Hover: #75C566 com texto escuro, só em aparelho com mouse. Foco de teclado: contorno 2px #017647, sem preencher. Ao abrir um menu, o foco vai para o item selecionado, nunca para o primeiro. Em tela de toque, nenhum item fica verde depois do toque.',s:[T('Seletor de unidade gestora (topo)','#central'),T('Troca de sistema (topo)','#central')]},
   {k:'cor',t:'Celular: trilha (breadcrumb) em uma linha',f:'A trilha nunca quebra linha nem divide a linha com outros botões. Se não couber, vira "… › tela de origem › tela atual" (ex.: "… › 2.12 - Liquidação › Incluir"); se ainda não couber, "… › tela atual". O nome da tela atual aparece inteiro sempre que possível. Abaixo da trilha, em linhas próprias: "Mostrar indicadores" (com texto) e depois Ações e Incluir lado a lado. Busca continua como campo na largura toda, e Filtros avançados com texto.',s:[T('Lista de empenhos','#tela/k-2.10'),T('Cronograma de desembolso (trilha longa)','#tela/k-2.2.3')]},
+  {k:'alt',t:'Menu de ações da linha no celular vira folha de baixo',f:'Até 599px, o menu de ações (os três pontos da linha) e os menus de Ações da tela abrem como uma folha que sobe de baixo: fundo escurecido, barrinha de arrastar, título com o registro (ex.: "Empenho 4146/2026 · credor"), botão X, opções com 48px de altura, altura pelo conteúdo até 70% da tela, rolagem dentro. Fecha arrastando para baixo, tocando fora, no X ou com Esc; o foco volta para os três pontos. Ação que não se aplica fica cinza e com o motivo embaixo (ex.: "Empenho já liquidado"), legível, sem transparência. De 600px para cima continua o menu atual. Flutter: showModalBottomSheet com isScrollControlled, useSafeArea e showDragHandle.',s:[T('Lista de empenhos','#tela/k-2.10'),T('Lista de liquidações','#tela/k-2.12'),T('Lista de pagamentos','#tela/k-3.1.1')]},
   {k:'alt',t:'Voltar nas telas com trilha',f:'Celular em pé (até 599px): o Voltar vira o ícone ‹ no começo da linha da trilha, 40 × 40px, com o nome no rótulo de acessibilidade; nunca fica sozinho numa linha. De 600px para cima (celular deitado, tablet, computador): botões no tamanho normal, alinhados à direita, e o Voltar com texto na mesma linha. O Voltar do sistema nunca é removido: no iPhone não existe voltar do sistema operacional.',s:[T('Visualizar empenho','#tela/k-2.10/4146'),T('Incluir liquidação','#tela/k-2.12/novo'),T('Cronograma (trilha longa)','#tela/k-2.2.3')]},
   {k:'novo',t:'Novidades da versão',f:'Esta página, no menu do usuário. Lista as mudanças por data, com as telas afetadas.',s:[T('Novidades da versão','#novidades')]}]},
  {d:'27/11/2026',items:[
