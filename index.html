@@ -1594,6 +1594,24 @@ input.money,.input:has(.pre) input,input[placeholder="0,00"]{text-align:right;fo
  .focus-card>.card-h .fc-x{position:absolute;top:10px;right:10px;width:40px;height:40px;min-height:0;padding:0;margin:0;font-size:0;gap:0;justify-content:center;background:transparent;border-color:transparent}
  .focus-card>.card-h .fc-x .ic{width:20px;height:20px}
 }
+
+.cl .cl-toc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 24px}.cl .cl-toc>span{font-size:13px;color:var(--muted-fg)}.cl .cl-toc a{font-size:14px;font-weight:500;color:var(--primary);padding:6px 12px;border:1px solid var(--border);border-radius:999px;text-decoration:none}
+.cl .cl-mod,.cl #cl-telas-sec,.cl #cl-hist-sec{scroll-margin-top:calc(var(--header) + 16px)}
+.cl .cl-lead{font-size:14px;color:var(--secondary-fg);margin:4px 0 14px}
+.cl .cl-mod{margin:18px 0 26px}.cl .cl-mod h3{font-size:17px;font-weight:700;margin:0}.cl .cl-md{font-size:13.5px;color:var(--muted-fg);margin:2px 0 12px}
+.cl .cl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.cl .cl-card{border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.cl .cl-cn{font-size:15.5px;font-weight:700}
+.cl .cl-ot{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--muted-fg);margin:4px 0 0}
+.cl .cl-has{margin:0;padding-left:18px;font-size:14px;line-height:1.5;display:flex;flex-direction:column;gap:3px}
+.cl .cl-none{font-size:13px;color:var(--muted-fg);margin:4px 0 0}
+.cl .cl-chg{margin-top:auto;border-top:1px solid var(--border);padding-top:8px}.cl .cl-chg summary{cursor:pointer;font-size:13.5px;font-weight:500;color:var(--primary);min-height:32px;display:flex;align-items:center}
+.cl .cl-chg ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:8px}.cl .cl-chg li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px}.cl .cl-chg li b{display:block;font-weight:600}.cl .cl-chg li small{display:block;color:var(--muted-fg);font-size:12px}
+.cl .cl-filt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.cl .cl-filt button{min-height:36px;padding:0 12px;border:1px solid var(--border);border-radius:999px;background:#fff;font-size:13.5px;font-weight:500;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.cl .cl-filt button em{font-style:normal;font-size:12px;color:var(--muted-fg)}.cl .cl-filt button.on{background:var(--light-green);border-color:var(--green-strong,#017647);color:var(--fg)}
+.cl .cl-day h3{font-size:16px;font-weight:700;margin:18px 0 10px}
+.cl .cl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cl .cl-tag{font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--readonly);color:var(--primary)}
+@media (max-width:599px){.cl .cl-cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1752,7 +1770,7 @@ input.money,.input:has(.pre) input,input[placeholder="0,00"]{text-align:right;fo
           <button class="menu-item"><i data-i="user"></i>Meus dados</button>
           <button class="menu-item"><i data-i="key-round"></i>Alterar senha</button>
           <div class="me-mob"><hr><button class="menu-item" id="meWa"><img class="wa-mi" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNzIwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTExYjIxOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zNjAsMEMxNjEuMTgsMCwwLDE2MS4xOCwwLDM2MGMwLDY1LjQxLDE3LjQ1LDEyNi43NSw0Ny45NCwxNzkuNjFMMCw3MjBsMTg3LjAyLTQ0LjIxYzUxLjM0LDI4LjE4LDExMC4yOCw0NC4yMSwxNzIuOTgsNDQuMjEsMTk4LjgyLDAsMzYwLTE2MS4xOCwzNjAtMzYwUzU1OC44MiwwLDM2MCwwWk0zNjAsNjU1LjUyYy02MC4xNywwLTExNi4xMy0xNy45OC0xNjIuODItNDguODdsLTExMC40OSwyOC4xNCwzMC45OS0xMDUuNjFjLTMzLjUzLTQ3LjkzLTUzLjItMTA2LjI2LTUzLjItMTY5LjE5LDAtMTYzLjIxLDEzMi4zMS0yOTUuNTIsMjk1LjUyLTI5NS41MnMyOTUuNTIsMTMyLjMxLDI5NS41MiwyOTUuNTItMTMyLjMxLDI5NS41Mi0yOTUuNTIsMjk1LjUyWiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQ0NC4zNSw0MDcuNTJsODcuMSw0MS4wNmM0LDEuODgsNi41Niw1Ljk0LDYuMiwxMC4zNC0uOTQsMTEuNDYtNS41NCwzNC40My0yNi4xMyw1NS4wMi01OC4xMiw1OC4xMi0xNjIuNDktNy42NC0xNjYuNzQtMTAuMTgtMjUuNjctMTMuNzktNTAuMDYtMzIuMjQtNzMuMTktNTUuMzYtMjMuMTItMjMuMTItNDEuNTgtNDcuNTItNTUuMzctNzMuMTktMi41NS00LjI0LTY4LjMxLTEwOC42MS0xMC4xOC0xNjYuNzQsMjAuNTktMjAuNTksNDMuNTYtMjUuMTksNTUuMDItMjYuMTMsNC40MS0uMzYsOC40NiwyLjIsMTAuMzQsNi4ybDQxLjA3LDg3LjFjMS45NCw0LjEyLDEuMDksOS4wMi0yLjEzLDEyLjI0bC0zMC42MSwzMC42MWMtNi42Miw2LjYyLTguNTYsMTYuOTMtNCwyNS4xMSwxMS4xNywyMC4wMywyNi4xOSwzOS4zMiw0My41OSw1Ny4wNywxNy43NSwxNy40LDM3LjA0LDMyLjQzLDU3LjA3LDQzLjU5LDguMTgsNC41NiwxOC40OCwyLjYyLDI1LjExLTRsMzAuNjEtMzAuNjFjMy4yMi0zLjIyLDguMTItNC4wOCwxMi4yNC0yLjEzWiIvPgo8L3N2Zz4=" alt="" width="18" height="18">WhatsApp do suporte</button><button class="menu-item" id="meTicket"><i data-i="ticket"></i>Abrir chamado</button><button class="menu-item" id="meAjuda"><i data-i="life-buoy"></i>Me ajuda</button><hr></div>
-          <button class="menu-item" id="meNews"><i data-i="sparkles"></i>Novidades da versão</button>
+          <button class="menu-item" id="meNews"><i data-i="sparkles"></i>Telas e novidades</button>
           <button class="menu-item" id="logout"><i data-i="log-out"></i>Sair</button>
         </div>
       </div>
@@ -4423,7 +4441,7 @@ function paintGovBadge(){const m=$('#mePop');if(!m)return;let el=$('#meGov');if(
 
 
 /* ================= NOVIDADES DA VERSÃO (changelog para o time de front) ================= */
-LEGAL.novidades={title:'Novidades da versão',sub:'O que mudou no protótipo e quais telas o front precisa ajustar.',cl:true};
+LEGAL.novidades={title:'Telas e novidades',sub:'O que cada módulo já tem pronto no protótipo e o que mudou em cada tela.',cl:true};
 const T=(l,r)=>[l,r];
 const CHANGELOG=[
  {d:'09/12/2026',items:[
@@ -4437,7 +4455,7 @@ const CHANGELOG=[
   {k:'alt',t:'Avisos no celular: 3 primeiro',f:'Até 599px, a lista de avisos mostra 3, com os pendentes de ciência primeiro, e o botão "Ver todos os avisos (N)" abre o resto na mesma lista. Em todas as larguras, os pendentes de ciência vêm antes dos demais na aba Todas.',s:[T('Início do Contábil','#central'),T('Escolha de sistema','#sistemas')]},
   {k:'alt',t:'Menu de ações da linha no celular vira folha de baixo',f:'Até 599px, o menu de ações (os três pontos da linha) e os menus de Ações da tela abrem como uma folha que sobe de baixo: fundo escurecido, barrinha de arrastar, título com o registro (ex.: "Empenho 4146/2026 · credor"), botão X, opções com 48px de altura, altura pelo conteúdo até 70% da tela, rolagem dentro. Fecha arrastando para baixo, tocando fora, no X ou com Esc; o foco volta para os três pontos. Excluir não confirma dentro da folha: a folha fecha e aparece uma barra de confirmação logo abaixo da linha, com Cancelar e Excluir; Esc ou Cancelar fecham. Vale também no computador. Ação que não se aplica fica cinza e com o motivo embaixo (ex.: "Empenho já liquidado"), legível, sem transparência. De 600px para cima continua o menu atual. Flutter: showModalBottomSheet com isScrollControlled, useSafeArea e showDragHandle.',s:[T('Lista de empenhos','#tela/k-2.10'),T('Lista de liquidações','#tela/k-2.12'),T('Lista de pagamentos','#tela/k-3.1.1')]},
   {k:'alt',t:'Voltar nas telas com trilha',f:'Celular em pé (até 599px): o Voltar vira o ícone ‹ no começo da linha da trilha, 40 × 40px, com o nome no rótulo de acessibilidade; nunca fica sozinho numa linha. De 600px para cima (celular deitado, tablet, computador): botões no tamanho normal, alinhados à direita, e o Voltar com texto na mesma linha. O Voltar do sistema nunca é removido: no iPhone não existe voltar do sistema operacional.',s:[T('Visualizar empenho','#tela/k-2.10/4146'),T('Incluir liquidação','#tela/k-2.12/novo'),T('Cronograma (trilha longa)','#tela/k-2.2.3')]},
-  {k:'novo',t:'Novidades da versão',f:'Esta página, no menu do usuário. Lista as mudanças por data, com as telas afetadas.',s:[T('Novidades da versão','#novidades')]}]},
+  {k:'novo',t:'Telas e novidades',f:'Esta página, no menu do usuário. Em cima, cada módulo com as telas que já existem, o que cada uma tem e quando mudou. Embaixo, o histórico de mudanças por data, com a etiqueta do módulo e filtro por módulo.',s:[T('Telas e novidades','#novidades')]}]},
  {d:'27/11/2026',items:[
   {k:'novo',t:'Entrar com gov.br (Login Único)',f:'Botão "Entrar com gov.br" no login. Fluxo OpenID Connect com PKCE do roteiro oficial: state, nonce, code_challenge S256, troca do code no back-end, validação pelo /jwk, CPF no sub, nível em reliability_info, sessão própria e logout no gov.br ao sair. O simulador do protótipo não faz parte do produto.',s:[T('Login','#login')]}]},
  {d:'25/11/2026',items:[
@@ -4461,14 +4479,51 @@ const CHANGELOG=[
 ];
 const CLK={novo:['Novo','ok'],alt:['Alterado','info'],cor:['Corrigido','gray']};
 let CLDONE={};try{CLDONE=JSON.parse(localStorage.getItem('clDone')||'{}')}catch(e){CLDONE={}}
-function clBody(){const all=CHANGELOG.flatMap(v=>v.items),telas=new Set(all.flatMap(i=>i.s.map(x=>x[1]))),done=all.filter((it,ix)=>CLDONE[it.t]).length;
-  return `<article class="card legal cl"><p class="legal-meta">${ico('sparkles')}Desde 23/11/2026 · ${all.length} mudanças em ${telas.size} telas · ${done} marcadas como feitas no front</p>
-  ${CHANGELOG.map(v=>`<section><h2>${v.d}</h2><ul class="cl-list">${v.items.map(it=>`<li class="${CLDONE[it.t]?'done':''}">
+const MODS=[
+ {id:'acesso',n:'Acesso e Central',d:'O que vale para todos os sistemas: entrar, escolher o sistema, cabeçalho, início e páginas institucionais.',c:[
+  {n:'Login',m:['#login'],t:[T('Login','#login')],h:['Entrar com CPF e senha.','Entrar com gov.br (Login Único), simulado no protótipo.','"Esqueci minha senha" abre no lugar do formulário, sem janela por cima.','Política de Privacidade e Termos de Uso abertos sem estar logado.']},
+  {n:'Escolha de sistema',m:['#sistemas'],t:[T('Escolha de sistema','#sistemas')],h:['Os 10 sistemas em cartões, 5 por linha no computador.','O último sistema usado fica marcado.','Avisos do município abaixo dos cartões.']},
+  {n:'Início e cabeçalho (todas as telas)',m:['#central'],t:[T('Início do Contábil','#central')],h:['Troca de órgão (unidade gestora) e de exercício.','Troca de sistema, busca de telas (Ctrl+K) e notificações.','WhatsApp e ajuda: abrir chamado e Me ajuda.','Menu do usuário: Telas e novidades, Privacidade, Termos, Sobre e Sair.','Menu lateral com os módulos e favoritos (estrela).','Início com favoritos, recentes e avisos (3 no celular).']},
+  {n:'Avisos',m:['#aviso'],t:[T('Abrir um aviso','#aviso/1')],h:['Cada aviso abre um documento ou a tela da tarefa.','"Dar ciência" só aparece depois de abrir o documento.','Pendentes de ciência aparecem primeiro.']},
+  {n:'Páginas institucionais',m:['#privacidade','#termos','#sobre','#novidades'],t:[T('Política de Privacidade','#privacidade'),T('Termos de Uso','#termos'),T('Sobre','#sobre'),T('Telas e novidades','#novidades')],h:['Política de Privacidade e Termos de Uso, com versão e data.','Sobre o sistema, com versão, ambiente e contato de suporte.','Esta página de telas e novidades.']}]},
+ {id:'orc',n:'Contábil · 2 - Orçamentário',d:'Empenho e liquidação da despesa.',c:[
+  {n:'2.10 - Empenho',m:['#tela/k-2.10'],t:[T('Lista','#tela/k-2.10'),T('Incluir','#tela/k-2.10/novo'),T('Visualizar','#tela/k-2.10/4146'),T('Detalhes e extrato','#tela/k-2.10/4146?detalhes'),T('Parcelas (global)','#tela/k-2.10/4142?parcelas'),T('Lançamentos contábeis','#tela/k-2.10/4146?lancamentos')],
+   h:['Indicadores que o usuário escolhe (A empenhar, Empenhado, Liquidado, Pago, A liquidar); alguns abrem um painel com a lista ligada.','Painel "NADs aguardando empenho" com o botão Empenhar em cada NAD.','Lista com busca, filtros avançados, colunas, ordenação, seleção e paginação.','Incluir a partir de uma NAD ou copiando outro empenho, com barra de saldo da dotação, resumo e conferências antes de salvar.','Linha do tempo com os documentos em PDF e as assinaturas.','Anular, liquidar, parcelas (empenho global), direito especial, lançamentos contábeis e editar enquanto não assinado.']},
+  {n:'2.12 - Liquidação',m:['#tela/k-2.12'],t:[T('Lista','#tela/k-2.12'),T('Incluir','#tela/k-2.12/novo'),T('Visualizar','#tela/k-2.12/4144-1'),T('Documentos','#tela/k-2.12/4144-1?tl')],
+   h:['Indicadores e lista no mesmo padrão do empenho.','Incluir a partir de um empenho, com resumo e conferências antes de salvar.','Nota de liquidação com assinatura e linha do tempo com PDF.','Navega para o empenho e para os pagamentos ligados.','Editar, excluir, direito especial e lançamentos contábeis.']},
+  {n:'Outras telas do Orçamentário',m:['#tela/k-2.2'],t:[T('Exemplo: 2.2.3 - Cronograma','#tela/k-2.2.3')],h:['Aparecem no menu, mas abrem o aviso "Tela fora do escopo deste protótipo".']}]},
+ {id:'fin',n:'Contábil · 3 - Financeiro',d:'Pagamento da despesa.',c:[
+  {n:'3.1.1 - Pagamentos',m:['#tela/k-3.1.1'],t:[T('Lista','#tela/k-3.1.1'),T('Incluir','#tela/k-3.1.1/novo'),T('Visualizar','#tela/k-3.1.1/P1'),T('Baixa','#tela/k-3.1.1/P1?baixa')],
+   h:['Fila de pagamento em ordem cronológica.','Indicadores e lista no mesmo padrão do empenho.','Incluir a partir de uma liquidação.','Baixa bancária do pagamento.','Imprimir nota de liquidação e recibo de pagamento.','Navega para a liquidação e o empenho ligados.']}]},
+ {id:'plan',n:'Planejamento',d:'Cadastros do planejamento.',c:[
+  {n:'Especificação da Receita',m:['#tela/p-receita'],t:[T('Lista','#tela/p-receita'),T('Incluir','#tela/p-receita/novo')],
+   h:['Plano de contas da receita em lista com busca única, agrupar, filtros, colunas, ordenação e paginação.','Incluir, visualizar e editar em seções, com painel lateral de contexto.','É o modelo de cadastro para as próximas telas de cadastro.']}]}];
+const clMatch=(r,c)=>c.m.some(p=>r===p||r.startsWith(p+'/')||r.startsWith(p+'?')||(p.endsWith('.2')&&r.startsWith(p)));
+const clModsOf=it=>{const ids=new Set();it.s.forEach(([,r])=>MODS.forEach(M=>{if(M.c.some(c=>clMatch(r,c)))ids.add(M.id)}));return [...ids]};
+const clChangesOf=c=>CHANGELOG.flatMap(v=>v.items.filter(it=>it.s.some(([,r])=>clMatch(r,c))).map(it=>({...it,d:v.d})));
+let CLF='';
+function clBody(){const all=CHANGELOG.flatMap(v=>v.items),done=all.filter(it=>CLDONE[it.t]).length,nTelas=MODS.reduce((a,M)=>a+M.c.length,0);
+  const modName=id=>(MODS.find(M=>M.id===id)||{}).n||id;
+  return `<article class="card legal cl"><p class="legal-meta">${ico('sparkles')}${MODS.length} módulos · ${nTelas} grupos de telas · ${all.length} mudanças desde 23/11/2026 · ${done} marcadas como feitas no front</p>
+  <nav class="cl-toc" aria-label="Ir para"><span>Ir para:</span>${MODS.map(M=>`<a href="#" data-clgo="cl-m-${M.id}">${M.n}</a>`).join('')}<a href="#" data-clgo="cl-hist-sec">Histórico de mudanças</a></nav>
+  <section id="cl-telas-sec"><h2>Telas por módulo</h2><p class="cl-lead">O que já dá para abrir e usar no protótipo. Toque no nome da tela para abrir.</p>
+  ${MODS.map(M=>`<div class="cl-mod" id="cl-m-${M.id}"><h3>${M.n}</h3><p class="cl-md">${M.d}</p><div class="cl-cards">${M.c.map(c=>{const ch=clChangesOf(c),last=ch[0];
+    return `<div class="cl-card"><b class="cl-cn">${c.n}</b>
+      <div class="cl-telas">${c.t.map(([l,r])=>`<a class="cl-tela" href="${r}">${ico('arrow-right')}${l}</a>`).join('')}</div>
+      <p class="cl-ot">O que tem</p><ul class="cl-has">${c.h.map(x=>`<li>${x}</li>`).join('')}</ul>
+      ${ch.length?`<details class="cl-chg"><summary>Última mudança em ${last.d} · ${ch.length} ${ch.length===1?'mudança':'mudanças'}</summary><ul>${ch.map(it=>`<li><span class="chip ${CLK[it.k][1]}">${CLK[it.k][0]}</span><span><b>${it.t}</b><small>${it.d}${CLDONE[it.t]?' · feito no front':''}</small></span></li>`).join('')}</ul></details>`:`<p class="cl-none">Sem mudanças registradas desde 23/11/2026.</p>`}
+    </div>`}).join('')}</div></div>`).join('')}</section>
+  <section id="cl-hist-sec"><h2>Histórico de mudanças</h2><p class="cl-lead">Cada mudança diz o que mudou, em quais telas e de qual módulo. Quem implementa marca "Feito no front" (fica salvo só neste navegador).</p>
+  <div class="cl-filt" role="group" aria-label="Filtrar por módulo"><button type="button" class="${CLF?'':'on'}" data-clf="" aria-pressed="${!CLF}">Todos <em>${all.length}</em></button>${MODS.map(M=>{const n=all.filter(it=>clModsOf(it).includes(M.id)).length;return n?`<button type="button" class="${CLF===M.id?'on':''}" data-clf="${M.id}" aria-pressed="${CLF===M.id}">${M.n} <em>${n}</em></button>`:''}).join('')}</div>
+  ${CHANGELOG.map(v=>{const its=v.items.filter(it=>!CLF||clModsOf(it).includes(CLF));return its.length?`<div class="cl-day"><h3>${v.d}</h3><ul class="cl-list">${its.map(it=>`<li class="${CLDONE[it.t]?'done':''}">
     <div class="cl-h"><span class="chip ${CLK[it.k][1]}">${CLK[it.k][0]}</span><b>${it.t}</b>
      <label class="check cl-ck"><input type="checkbox" data-cl="${it.t.replace(/"/g,'&quot;')}" ${CLDONE[it.t]?'checked':''}> Feito no front</label></div>
-    <p>${it.f}</p><div class="cl-telas"><span>Telas:</span>${it.s.map(([l,r])=>`<a class="cl-tela" href="${r}">${ico('arrow-right')}${l}</a>`).join('')}</div></li>`).join('')}</ul></section>`).join('')}
+    <div class="cl-tags">${clModsOf(it).map(id=>`<span class="cl-tag">${modName(id)}</span>`).join('')}</div>
+    <p>${it.f}</p><div class="cl-telas"><span>Telas:</span>${it.s.map(([l,r])=>`<a class="cl-tela" href="${r}">${ico('arrow-right')}${l}</a>`).join('')}</div></li>`).join('')}</ul></div>`:''}).join('')}</section>
   </article>`}
-function wireCl(c){$$('[data-cl]',c).forEach(i=>i.onchange=()=>{CLDONE[i.dataset.cl]=i.checked;if(!i.checked)delete CLDONE[i.dataset.cl];try{localStorage.setItem('clDone',JSON.stringify(CLDONE))}catch(e){}renderLegal('novidades')})}
+function wireCl(c){$$('[data-cl]',c).forEach(i=>i.onchange=()=>{CLDONE[i.dataset.cl]=i.checked;if(!i.checked)delete CLDONE[i.dataset.cl];try{localStorage.setItem('clDone',JSON.stringify(CLDONE))}catch(e){}renderLegal('novidades')});
+  $$('[data-clf]',c).forEach(b=>b.onclick=()=>{CLF=b.dataset.clf;renderLegal('novidades');const h=$('#cl-hist-sec');h&&h.scrollIntoView({block:'start'});const f=$(`[data-clf="${CLF}"]`);f&&f.focus({preventScroll:true})});
+  $$('[data-clgo]',c).forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.clgo);t&&t.scrollIntoView({block:'start',behavior:'smooth'})})}
 
 
 /* trilha (breadcrumb) no celular: uma linha só; se não couber, vira "Primeiro › … › Atual" */
@@ -4786,7 +4841,7 @@ function clrBtn(id,show,cls=''){return `<button type="button" class="btn-clr ${c
 const prioTag=(sm)=>`<span class="prio-tag ${sm?'sm':''}" title="Prioridade definida pelo Administrativo na NAD">${'<span class="prio-i" aria-hidden="true">!</span>'}Prioritária</span>`;
 /* ---------- título da aba: tela · sistema · Coplan ---------- */
 function setTitle(){const h=(location.hash||'#login').replace('#',''),[page,arg='']=h.split('/');let t;
-  if(page==='login')t='Entrar';else if(page==='sistemas')t='Sistemas';else if(page==='aviso')t='Aviso';else if(page==='privacidade')t='Política de Privacidade';else if(page==='novidades')t='Novidades da versão';else if(page==='termos')t='Termos de Uso';else if(page==='sobre')t='Sobre o sistema';
+  if(page==='login')t='Entrar';else if(page==='sistemas')t='Sistemas';else if(page==='aviso')t='Aviso';else if(page==='privacidade')t='Política de Privacidade';else if(page==='novidades')t='Telas e novidades';else if(page==='termos')t='Termos de Uso';else if(page==='sobre')t='Sobre o sistema';
   else{const sn=sysWord(sys);
     if(page==='tela'){const sc=SCREENS[arg]||{},base=(sc.label||'').replace(/^[\d.]+\s*-\s*/,'');const sub=h.split('/')[2]||'',[id,qs='']=sub.split('?');
       let pg=base;if(sub.startsWith('novo'))pg=`Incluir · ${base}`;else if(id){const num=arg==='p-receita'&&typeof recOf==='function'&&recOf(id)?rFmt(recOf(id).cod):id;pg=`${qs==='editar'?'Editar · ':''}${base} ${num}`}
