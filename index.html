@@ -2846,7 +2846,7 @@ function renderEmpList(){
       ${cl.valor?sortTh('valor','Empenhado',1):''}${cl.saldo?sortTh('saldo','A liquidar',1):''}${cl.sit?sortTh('sit','Situação'):''}${cl.ass?sortTh('ass','Assinatura'):''}<th class="w-act">Ações</th></tr></thead>
     <tbody>${rows.map(e=>{const d=D(e.dot),t=tot(e),[sl,sc]=status(e);return `<tr data-emp="${e.num}" class="${ST.sel.has(e.num)?'sel':''}" tabindex="0">
       <td class="w-chk"><input type="checkbox" data-chk="${e.num}" ${ST.sel.has(e.num)?'checked':''} aria-label="Selecionar ${e.num}"></td>
-      <td class="num"><b>${e.num}</b><small>${e.ano} · NAD ${e.nad}</small></td>
+      <td class="num"><b>${e.num}</b><small>${e.ano} · <span style="white-space:nowrap">NAD ${e.nad}</span></small></td>
       ${cl.tipo?`<td>${e.tipo}</td>`:''}${cl.data?`<td>${e.data}</td>`:''}
       ${cl.dot?`<td class="dotc"><b>${d.cod}</b> · ${d.acao}<code title="${d.full}">${d.full}</code></td>`:''}
       ${cl.cred?`<td class="cred">${credCell(C(e.cred))}</td>`:''}
