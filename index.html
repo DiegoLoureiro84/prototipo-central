@@ -1505,6 +1505,21 @@ input.money,.input:has(.pre) input,input[placeholder="0,00"]{text-align:right;fo
  .fc-t small{display:block!important;width:100%;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
  .fc-t small .fc-cod{display:inline}
 }
+
+.note2 .nc .prio-tag{margin-left:0!important}
+@media (max-width:599px){.fcard{justify-content:center!important}}
+
+.me-mob{display:none}.wa-mi{width:18px;height:18px;flex:none}
+@media (max-width:599px){.me-mob{display:block}#sysPop{position:fixed;left:8px;right:8px;top:calc(var(--header) + 4px);width:auto;max-height:calc(100vh - var(--header) - 16px);overflow:auto}}
+
+@media (max-width:599px){
+ .h-right{gap:2px!important}
+ .h-right .icon-btn,.h-right .search-trigger{width:36px!important;min-width:36px;height:36px;padding:0!important}
+ .h-right #meBtn{padding:0 4px!important;width:auto}.h-right #meBtn .avatar{width:36px!important;height:36px!important;font-size:12px}
+ .h-brand .brand-btn{padding-left:4px!important;padding-right:4px!important;gap:6px!important}
+ .h-brand .prod .ugn{max-width:64px!important;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:374px){.h-brand .prod span.ex-pill{display:none!important}}
 </style>
 </head>
 <body>
@@ -1628,7 +1643,7 @@ input.money,.input:has(.pre) input,input[placeholder="0,00"]{text-align:right;fo
         </div>
       </div>
 
-      <div class="anchor hide-sm">
+      <div class="anchor">
         <button class="icon-btn" id="sysBtn" aria-label="Trocar sistema" title="Trocar sistema" aria-expanded="false"><i data-i="layout-grid"></i></button>
         <div class="pop hidden" id="sysPop"><h4>Sistemas</h4><div id="sysOpts"></div><hr><button class="menu-item" id="goHub"><i data-i="house"></i>Página inicial</button></div>
       </div>
@@ -1662,6 +1677,7 @@ input.money,.input:has(.pre) input,input[placeholder="0,00"]{text-align:right;fo
           <hr>
           <button class="menu-item"><i data-i="user"></i>Meus dados</button>
           <button class="menu-item"><i data-i="key-round"></i>Alterar senha</button>
+          <div class="me-mob"><hr><button class="menu-item" id="meWa"><img class="wa-mi" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNzIwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTExYjIxOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zNjAsMEMxNjEuMTgsMCwwLDE2MS4xOCwwLDM2MGMwLDY1LjQxLDE3LjQ1LDEyNi43NSw0Ny45NCwxNzkuNjFMMCw3MjBsMTg3LjAyLTQ0LjIxYzUxLjM0LDI4LjE4LDExMC4yOCw0NC4yMSwxNzIuOTgsNDQuMjEsMTk4LjgyLDAsMzYwLTE2MS4xOCwzNjAtMzYwUzU1OC44MiwwLDM2MCwwWk0zNjAsNjU1LjUyYy02MC4xNywwLTExNi4xMy0xNy45OC0xNjIuODItNDguODdsLTExMC40OSwyOC4xNCwzMC45OS0xMDUuNjFjLTMzLjUzLTQ3LjkzLTUzLjItMTA2LjI2LTUzLjItMTY5LjE5LDAtMTYzLjIxLDEzMi4zMS0yOTUuNTIsMjk1LjUyLTI5NS41MnMyOTUuNTIsMTMyLjMxLDI5NS41MiwyOTUuNTItMTMyLjMxLDI5NS41Mi0yOTUuNTIsMjk1LjUyWiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQ0NC4zNSw0MDcuNTJsODcuMSw0MS4wNmM0LDEuODgsNi41Niw1Ljk0LDYuMiwxMC4zNC0uOTQsMTEuNDYtNS41NCwzNC40My0yNi4xMyw1NS4wMi01OC4xMiw1OC4xMi0xNjIuNDktNy42NC0xNjYuNzQtMTAuMTgtMjUuNjctMTMuNzktNTAuMDYtMzIuMjQtNzMuMTktNTUuMzYtMjMuMTItMjMuMTItNDEuNTgtNDcuNTItNTUuMzctNzMuMTktMi41NS00LjI0LTY4LjMxLTEwOC42MS0xMC4xOC0xNjYuNzQsMjAuNTktMjAuNTksNDMuNTYtMjUuMTksNTUuMDItMjYuMTMsNC40MS0uMzYsOC40NiwyLjIsMTAuMzQsNi4ybDQxLjA3LDg3LjFjMS45NCw0LjEyLDEuMDksOS4wMi0yLjEzLDEyLjI0bC0zMC42MSwzMC42MWMtNi42Miw2LjYyLTguNTYsMTYuOTMtNCwyNS4xMSwxMS4xNywyMC4wMywyNi4xOSwzOS4zMiw0My41OSw1Ny4wNywxNy43NSwxNy40LDM3LjA0LDMyLjQzLDU3LjA3LDQzLjU5LDguMTgsNC41NiwxOC40OCwyLjYyLDI1LjExLTRsMzAuNjEtMzAuNjFjMy4yMi0zLjIyLDguMTItNC4wOCwxMi4yNC0yLjEzWiIvPgo8L3N2Zz4=" alt="" width="18" height="18">WhatsApp do suporte</button><button class="menu-item" id="meTicket"><i data-i="ticket"></i>Abrir chamado</button><button class="menu-item" id="meAjuda"><i data-i="life-buoy"></i>Me ajuda</button><hr></div>
           <button class="menu-item" id="meNews"><i data-i="sparkles"></i>Novidades da versão</button>
           <button class="menu-item" id="logout"><i data-i="log-out"></i>Sair</button>
         </div>
@@ -4320,6 +4336,7 @@ const CHANGELOG=[
  {d:'09/12/2026',items:[
   {k:'alt',t:'Celular: botões do cabeçalho na linha do título',f:'Até 599px, os botões ao lado do título (ação principal, Voltar) viram só ícone, 40 × 40px, na mesma linha do título. O nome continua no texto do botão para leitor de tela. Telas com trilha (breadcrumb) não mudam.',s:[T('Início do sistema','#central'),T('Política de Privacidade','#privacidade'),T('Sobre','#sobre'),T('Aviso (decreto)','#aviso/3')]},
   {k:'cor',t:'Celular: cartões de favoritos sem quebra',f:'Dois por linha, todos da mesma altura. Nome em até 2 linhas; código e grupo numa linha só ("2.10 · Orçamentário"), cortados com reticências. Nunca truncar o nome no meio da primeira linha.',s:[T('Início do sistema','#central')]},
+  {k:'cor',t:'Celular: troca de sistema, WhatsApp e ajuda no topo',f:'Até 599px o topo mostra busca, troca de sistema, notificações e usuário, com botões de 36px e o nome do município mais curto (abaixo de 375px some a pílula do exercício). WhatsApp do suporte, Abrir chamado e Me ajuda passam para o menu do usuário, só no celular. A lista de sistemas abre na largura da tela.',s:[T('Início do sistema','#central')]},
   {k:'novo',t:'Novidades da versão',f:'Esta página, no menu do usuário. Lista as mudanças por data, com as telas afetadas.',s:[T('Novidades da versão','#novidades')]}]},
  {d:'27/11/2026',items:[
   {k:'novo',t:'Entrar com gov.br (Login Único)',f:'Botão "Entrar com gov.br" no login. Fluxo OpenID Connect com PKCE do roteiro oficial: state, nonce, code_challenge S256, troca do code no back-end, validação pelo /jwk, CPF no sub, nível em reliability_info, sessão própria e logout no gov.br ao sair. O simulador do protótipo não faz parte do produto.',s:[T('Login','#login')]}]},
@@ -4697,6 +4714,7 @@ function init(){
   $('#exBtn').onclick=e=>{e.stopPropagation();openExPop()};
   $('#logout').onclick=()=>{closePops();logout()};
   $('#meNews').onclick=()=>{closePops();go('#novidades')};
+  $('#meWa').onclick=()=>{closePops();$('#waBtn').click()};$('#meTicket').onclick=()=>{closePops();$('#hpTicket').click()};$('#meAjuda').onclick=()=>{closePops();$('#hpMeAjuda').click()};
   paintNotifPop();
   document.addEventListener('keydown',e=>{
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&route!=='login'&&route!=='sistemas'){e.preventDefault();palette()}
