@@ -1625,6 +1625,17 @@ input.money,.input:has(.pre) input,input[placeholder="0,00"]{text-align:right;fo
 .tbl td.dotc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tbl td.dotc>b{display:inline}
 .tbl td.rc-desc span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .tbl td.r{white-space:nowrap}.tbl td.r .sub{display:inline}.tbl td.r .sub+.sub::before{content:" · ";color:var(--muted-fg)}.tbl td.r .sub:not(.sub + .sub)::before{content:"";display:block}
+
+@media (max-width:599px){
+ .crumbs.cb-collapse .cb-first{cursor:pointer;min-width:32px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}
+ .crumbs.cb-collapse .cb-first::before{font-weight:700;letter-spacing:1px}
+ .crumbs.cb-collapse .cb-first:focus-visible{outline:2px solid var(--green-strong,#017647);outline-offset:1px}
+ .crumbs.cb-collapse.cb-open{flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important;row-gap:4px}
+ .crumbs.cb-open .cb-mid,.crumbs.cb-open .cb-icx,.crumbs.cb-open .cb-prev,.crumbs.cb-open .cb-icp{display:inline-flex!important}
+ .crumbs.cb-open .cb-first{font-size:12px!important;justify-content:flex-start;min-width:0}.crumbs.cb-open .cb-first::before{content:none!important}
+ .crumbs.cb-open .cb-last{flex:none!important;white-space:normal}
+ .crumbs.has-back.cb-open{position:relative;padding-left:40px}.crumbs.has-back.cb-open .cb-back{position:absolute;left:0;top:-4px;margin:0}
+}
 </style>
 <link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
 </head>
@@ -2373,7 +2384,7 @@ function fpop(anchor,html,onReady,align='right'){closeFpop();const title=FSHEET;
   const r=anchor.getBoundingClientRect();p.style.top=Math.min(r.bottom+6,innerHeight-p.offsetHeight-8)+'px';p.style.left=Math.max(8,align==='right'?r.right-p.offsetWidth:r.left)+'px';
   p.addEventListener('click',e=>e.stopPropagation());setTimeout(()=>document.addEventListener('click',closeFpop,{once:true}),0);onReady&&onReady(p);return p}
 function rowConfirm(btn,title,msg,ok){const tr=btn.closest('tr');if(!tr)return;$$('.row-conf').forEach(x=>x.remove());$$('.rc-target').forEach(x=>x.classList.remove('rc-target'));
-  const row=document.createElement('tr');row.className='row-conf';row.innerHTML=`<td colspan="${tr.children.length}"><div class="rc-in" role="group" aria-label="${title}"><div class="rc-t"><b>${title}</b><p>${msg}</p></div><div class="rc-a"><button type="button" class="btn btn-gray btn-sm" data-rc="0">Cancelar</button><button type="button" class="btn btn-sm btn-danger" data-rc="1">${ico('trash-2')}Excluir</button></div></div></td>`;
+  const row=document.createElement('tr');row.className='row-conf';const rid='rc'+Date.now();row.innerHTML=`<td colspan="${tr.children.length}"><div class="rc-in" role="group" aria-labelledby="${rid}t" aria-describedby="${rid}m"><div class="rc-t"><b id="${rid}t">${title}</b><p id="${rid}m">${msg}</p></div><div class="rc-a"><button type="button" class="btn btn-gray btn-sm" data-rc="0" aria-describedby="${rid}t ${rid}m">Cancelar</button><button type="button" class="btn btn-sm btn-danger" data-rc="1">${ico('trash-2')}Excluir</button></div></div></td>`;
   tr.after(row);tr.classList.add('rc-target');paintIcons(row);row.onclick=e=>e.stopPropagation();
   const close=()=>{row.remove();tr.classList.remove('rc-target');btn.focus({preventScroll:true})};
   $('[data-rc="0"]',row).onclick=close;$('[data-rc="1"]',row).onclick=()=>{row.remove();ok()};row.onkeydown=e=>{if(e.key==='Escape')close()};
@@ -4460,6 +4471,11 @@ LEGAL.novidades={title:'Telas e novidades',sub:'O que cada módulo já tem pront
 const T=(l,r)=>[l,r];
 const CHANGELOG=[
  {d:'11/12/2026',items:[
+  {k:'alt',t:'Anulação: o painel já é a confirmação',f:'Na anulação (empenho, liquidação e pagamento), o painel com valor, data e motivo e o botão vermelho Confirmar anulação já é a confirmação. Não aparece barra de confirmação depois. A barra inline vale para exclusão e descarte.',s:[T('Anular empenho','#tela/k-2.10/4148')]},
+  {k:'alt',t:'Erro de ação fica na tela',f:'Erro que vem do servidor depois de uma ação (regra de negócio) não usa o aviso de 8 segundos. Aparece dentro da tela, logo abaixo da linha de onde a ação saiu (ou no topo do conteúdo, num formulário), com a mensagem inteira, Copiar e Fechar, e fica até a pessoa fechar; sem janela e sem travar o resto. Se o erro vier depois de confirmar numa barra (excluir, anular), a barra continua aberta, mostra o erro no lugar da consequência com Copiar, e só fica o Cancelar. O aviso temporário fica só para sucesso e informação. Erro de campo continua no próprio campo. O protótipo não simula erro de servidor; a regra está no design system.',s:[T('Lista de empenhos','#tela/k-2.10')]},
+  {k:'alt',t:'Trilha recolhida: tocar no … mostra o caminho',f:'No celular, quando a trilha vira "… › tela atual", o "…" é um botão (rótulo "Mostrar o caminho completo"): tocar abre a trilha inteira em mais de uma linha; tocar de novo recolhe. Também funciona com Enter e Espaço. O ‹ continua voltando para a tela anterior.',s:[T('Cronograma (trilha longa)','#tela/k-2.2.3'),T('Incluir liquidação','#tela/k-2.12/novo')]},
+  {k:'alt',t:'Barras de confirmação para leitor de tela',f:'Ao aparecer, a barra de confirmação (excluir, descartar) leva o foco para Cancelar ou Continuar editando, e esse botão é descrito pelo título e pela consequência da barra (aria-describedby), então o leitor de tela lê, por exemplo, "Cancelar. Excluir o empenho 4147/2026? O valor volta para a dotação 318. Esta ação não pode ser desfeita." Esc cancela.',s:[T('Lista de empenhos','#tela/k-2.10'),T('Especificação da Receita, editar','#tela/p-receita')]},
+  {k:'alt',t:'O que pode abrir por cima e ícones sozinhos',f:'Regra esclarecida no design system: a proibição é de janela com formulário ou confirmação. Continuam permitidos por cima do conteúdo: a busca Ctrl+K, o menu lateral do celular, o painel do menu recolhido, os menus do topo e a folha de baixo do celular. Na lista de ícones que podem ficar sozinhos (com rótulo de acessibilidade e dica) entra o Atualizar da tabela.',s:[T('Lista de empenhos','#tela/k-2.10')]},
   {k:'alt',t:'Linhas de tabela com 48px',f:'Toda linha de tabela passa a ter 48px de altura em qualquer largura (antes 56px), com 6px de respiro em cima e embaixo. 48px é a área mínima de toque no celular e é o mínimo que comporta a coluna Número com duas linhas (número e "2026 · NAD 1939") sem cortar a segunda. Não usar 40px. Cada célula tem no máximo 2 linhas (principal e secundária), cada uma em 1 linha cortada com "…"; o texto completo aparece ao passar o mouse e na visualização. Isso vale também para a coluna fixa do celular (descrição da NAD em 1 linha). Cabeçalho da tabela continua 48px.',s:[T('Lista de empenhos','#tela/k-2.10'),T('Lista de liquidações','#tela/k-2.12'),T('Lista de pagamentos','#tela/k-3.1.1'),T('Especificação da Receita','#tela/p-receita')]},
   {k:'alt',t:'Confirmar anulação em vermelho',f:'O botão que confirma uma ação sem volta é vermelho #B91C1C com texto branco: Excluir na barra de confirmação e Confirmar anulação no painel de anulação (empenho, liquidação e pagamento). O vermelho fica só para erro que bloqueia e para confirmar ação sem volta. O botão que abre o fluxo (Anular, Excluir no menu) continua neutro.',s:[T('Anular empenho','#tela/k-2.10/4146')]}]},
  {d:'09/12/2026',items:[
@@ -4551,7 +4567,10 @@ function prepCrumbs(root){(root||document).querySelectorAll('.crumbs:not([data-c
   const ph=c.nextElementSibling,bk=ph&&ph.classList.contains('page-head')?ph.querySelector('.back'):null;
   if(bk){const vb=document.createElement('button');vb.type='button';vb.className='cb-back';vb.setAttribute('aria-label','Voltar');vb.title='Voltar';vb.innerHTML=ico('chevron-left');vb.onclick=()=>bk.click();c.appendChild(vb);c.classList.add('has-back');paintIcons(vb)}
   segs.forEach(x=>{if(Array.isArray(x)){const sp=document.createElement('span');sp.className='cb'+(si===0&&N>2?' cb-first':'')+(si>0&&si<N-1?(si===N-2?' cb-prev':' cb-mid'):'')+(si===N-1?' cb-last':'');x.forEach(n=>sp.appendChild(n));c.appendChild(sp);si++}else{if(si>=2&&si<=N-2)x.classList.add('cb-icx');if(si===N-2&&N>2)x.classList.add('cb-icp');c.appendChild(x)}})});fitCrumbs(root)}
-function fitCrumbs(root){const mob=matchMedia('(max-width:599px)').matches;(root||document).querySelectorAll('.crumbs[data-cb]').forEach(c=>{c.classList.remove('cb-collapse','cb-collapse2');if(!mob)return;c.classList.add('cb-measure');const over=c.scrollWidth>c.clientWidth+1;c.classList.remove('cb-measure');if(over){c.classList.add('cb-collapse');c.classList.add('cb-measure');const o2=c.scrollWidth>c.clientWidth+1;c.classList.remove('cb-measure');if(o2)c.classList.add('cb-collapse2')}})}
+function fitCrumbs(root){const mob=matchMedia('(max-width:599px)').matches;(root||document).querySelectorAll('.crumbs[data-cb]').forEach(c=>{c.classList.remove('cb-collapse','cb-collapse2','cb-open');const f=c.querySelector('.cb-first');if(f){f.removeAttribute('role');f.removeAttribute('tabindex');f.removeAttribute('aria-expanded');f.removeAttribute('aria-label')}if(!mob)return;c.classList.add('cb-measure');const over=c.scrollWidth>c.clientWidth+1;c.classList.remove('cb-measure');if(over){c.classList.add('cb-collapse');c.classList.add('cb-measure');const o2=c.scrollWidth>c.clientWidth+1;c.classList.remove('cb-measure');if(o2)c.classList.add('cb-collapse2');if(f){f.setAttribute('role','button');f.tabIndex=0;f.setAttribute('aria-expanded','false');f.setAttribute('aria-label','Mostrar o caminho completo')}}})}
+function cbToggle(f){const c=f.closest('.crumbs');const o=!c.classList.contains('cb-open');c.classList.toggle('cb-open',o);f.setAttribute('aria-expanded',String(o));f.setAttribute('aria-label',o?'Recolher o caminho':'Mostrar o caminho completo')}
+document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('.crumbs.cb-collapse .cb-first');if(f){e.preventDefault();e.stopPropagation();cbToggle(f)}},true);
+document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.closest('.crumbs.cb-collapse .cb-first');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cbToggle(f)}});
 new MutationObserver(()=>prepCrumbs(document.getElementById('content'))).observe(document.getElementById('content'),{childList:true,subtree:true});
 addEventListener('resize',()=>fitCrumbs());
 
@@ -4811,8 +4830,8 @@ function recSync(){const e=recCheck(),ro=RF.mode==='ver',show=RF.tried||RF.mode=
   if($('[data-rback2]'))$('[data-rback2]').onclick=()=>go('#tela/p-receita');
   if($('#rSave'))$('#rSave').onclick=recSave;
   if($('#rCancel'))$('#rCancel').onclick=()=>recLeave()}
-function recLeave(){if(RF&&RF.dirty&&RF.mode!=='ver'){const b=$('#rLeave');b.innerHTML=`<div class="leave-bar"><span>Descartar as alterações?</span><button class="link" id="rLvNo">Continuar editando</button><button class="btn btn-gray btn-sm" id="rLvYes">Descartar</button></div>`;
-    $('#rLvNo').onclick=()=>{b.innerHTML=''};$('#rLvYes').onclick=()=>{RF.dirty=false;go(RF.id?'#tela/p-receita/'+RF.id:'#tela/p-receita')};return}
+function recLeave(){if(RF&&RF.dirty&&RF.mode!=='ver'){const b=$('#rLeave');b.innerHTML=`<div class="leave-bar" role="group" aria-labelledby="rLvT"><span id="rLvT">Descartar as alterações?</span><button class="link" id="rLvNo" aria-describedby="rLvT">Continuar editando</button><button class="btn btn-gray btn-sm" id="rLvYes">Descartar</button></div>`;
+    $('#rLvNo').onclick=()=>{b.innerHTML=''};$('#rLvNo').focus();b.onkeydown=e=>{if(e.key==='Escape'){b.innerHTML=''}};$('#rLvYes').onclick=()=>{RF.dirty=false;go(RF.id?'#tela/p-receita/'+RF.id:'#tela/p-receita')};return}
   go(RF&&RF.id&&RF.mode==='editar'?'#tela/p-receita/'+RF.id:'#tela/p-receita')}
 function recSave(){RF.tried=true;const e=recCheck();if(Object.keys(e).length){recSync();const first=$('.rec-form .err, .rec-form .hint.err');if(first)first.scrollIntoView({behavior:'smooth',block:'center'});
     toast('error','Revise o cadastro',Object.values(e)[0]);return}
