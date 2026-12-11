@@ -396,7 +396,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
 .tbl th.sort{cursor:pointer}
 .tbl th.sort:hover{color:var(--fg)}
 .tbl th .ic{width:14px;height:14px;vertical-align:-2px;margin-left:4px}
-.tbl td{height:56px;padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl td{height:48px;padding:6px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
 .tbl tbody tr{transition:background .15s;cursor:pointer}
 .tbl tbody tr:hover{background:var(--row-hover)}
 .tbl tbody tr.sel{background:var(--light-green)}
@@ -627,7 +627,7 @@ body{background:var(--bg)}
 .card:has(.tbl){border-radius:8px}
 .tbl{font-size:14px}
 .tbl th{background:#fff;font-size:14px;font-weight:600;color:var(--muted-fg)}
-.tbl td{padding:12px 16px}
+.tbl td{padding:6px 16px}
 .tbl th{padding:0 16px}
 /* aviso (Toastr): 90px do topo, raio 8, título 24 negrito, texto 16 */
 #toasts{top:90px;right:12px}
@@ -1594,7 +1594,7 @@ input.money,.input:has(.pre) input,input[placeholder="0,00"]{text-align:right;fo
  .tbl-wrap .tbl:not(:has(.w-chk)) thead th:first-child{z-index:3}
  .tbl-wrap .tbl:not(:has(.w-chk)) tbody tr.sel>td:first-child{background:var(--light-green)}
  .focus-card .tbl td.num{min-width:150px;max-width:150px;white-space:normal}
- .focus-card .tbl td.num small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .focus-card .tbl td.num small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .focus-card>.card-h{position:relative;padding-right:60px}
  .focus-card>.card-h .fc-x{position:absolute;top:10px;right:10px;width:40px;height:40px;min-height:0;padding:0;margin:0;font-size:0;gap:0;justify-content:center;background:transparent;border-color:transparent}
  .focus-card>.card-h .fc-x .ic{width:20px;height:20px}
@@ -1617,6 +1617,14 @@ input.money,.input:has(.pre) input,input[placeholder="0,00"]{text-align:right;fo
 .cl .cl-day h3{font-size:16px;font-weight:700;margin:18px 0 10px}
 .cl .cl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cl .cl-tag{font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--readonly);color:var(--primary)}
 @media (max-width:599px){.cl .cl-cards{grid-template-columns:1fr}}
+
+.tbl td{max-width:320px}
+.tbl td :is(b,small,.cname,.sub,.rs,.muted,code){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tbl td.num small{display:block}
+
+.tbl td.dotc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tbl td.dotc>b{display:inline}
+.tbl td.rc-desc span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tbl td.r{white-space:nowrap}.tbl td.r .sub{display:inline}.tbl td.r .sub+.sub::before{content:" · ";color:var(--muted-fg)}.tbl td.r .sub:not(.sub + .sub)::before{content:"";display:block}
 </style>
 <link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
 </head>
@@ -2348,6 +2356,7 @@ function status(e){const t=tot(e);if(e.anulado>=e.valor)return['Anulado','bad'];
   if(!t.P)return t.L<t.V?['Liquidado parcial','pend']:['Liquidado','prim'];return t.P<t.V?['Pago parcial','pend']:['Pago','ok']}
 
 /* ---------- popover genérico ---------- */
+addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('.tbl td :is(b,small,.cname,.sub,.rs,.muted,code)');if(t&&!t.title&&t.scrollWidth>t.clientWidth+1)t.title=t.textContent.trim()});
 let FSHEET='';
 function fpop(anchor,html,onReady,align='right'){closeFpop();const title=FSHEET;FSHEET='';const sheet=matchMedia('(max-width:599px)').matches;
   const p=document.createElement('div');p.className='fpop'+(sheet?' fsheet':'');
@@ -3026,7 +3035,7 @@ function anularPanel(e,t){return `<section class="card inline-act"><div class="c
   <p class="ia-txt">Só o saldo não liquidado pode ser anulado: <b>${R$(t.aLiq)}</b>. O valor volta para a dotação ${e.dot}.</p>
   <div class="fgrid"><div class="c3"><label>Valor a anular <i class="req">*</i></label><div class="input" id="aVb"><span class="pre">R$</span><input id="aV" value="${brl(t.aLiq)}" inputmode="numeric"></div><div class="hint err hidden" id="aVh"></div></div><div class="c3"><label>Data</label><div class="input"><input type="date" value="${toISO(today())}"></div></div>
   <div class="c6"><label>Motivo <i class="req">*</i></label><div class="input" id="aMb"><input id="aM" placeholder="Ex.: serviço não executado, estimativa maior que o consumo"></div></div></div></div>
-  <div class="ia-acts"><button class="btn btn-gray" data-close>${ico('x')}Cancelar</button><button class="btn btn-accent" id="aOk">${ico('file-x')}Confirmar anulação</button></div></section>`}
+  <div class="ia-acts"><button class="btn btn-gray" data-close>${ico('x')}Cancelar</button><button class="btn btn-danger" id="aOk">${ico('file-x')}Confirmar anulação</button></div></section>`}
 function wireAnular(e,t){let v=t.aLiq;moneyInput($('#aV'),x=>v=x);$('[data-close]').onclick=()=>go('#tela/k-2.10/'+e.num);
   $('#aOk').onclick=()=>{let bad=false;if(!$('#aM').value.trim()){$('#aMb').classList.add('err');bad=true}if(!v||v>t.aLiq){const h=$('#aVh');h.innerHTML=ico('circle-alert')+`Informe até ${R$(t.aLiq)}.`;h.classList.remove('hidden');paintIcons(h);$('#aVb').classList.add('err');bad=true}if(bad)return;
     e.anulado=Math.round((e.anulado+v)*100)/100;toast('success','Empenho anulado',`${R$(v)} devolvido à dotação ${e.dot}.`);go('#tela/k-2.10/'+e.num)}}
@@ -4450,6 +4459,9 @@ function paintGovBadge(){const m=$('#mePop');if(!m)return;let el=$('#meGov');if(
 LEGAL.novidades={title:'Telas e novidades',sub:'O que cada módulo já tem pronto no protótipo e o que mudou em cada tela.',cl:true};
 const T=(l,r)=>[l,r];
 const CHANGELOG=[
+ {d:'11/12/2026',items:[
+  {k:'alt',t:'Linhas de tabela com 48px',f:'Toda linha de tabela passa a ter 48px de altura em qualquer largura (antes 56px), com 6px de respiro em cima e embaixo. 48px é a área mínima de toque no celular e é o mínimo que comporta a coluna Número com duas linhas (número e "2026 · NAD 1939") sem cortar a segunda. Não usar 40px. Cada célula tem no máximo 2 linhas (principal e secundária), cada uma em 1 linha cortada com "…"; o texto completo aparece ao passar o mouse e na visualização. Isso vale também para a coluna fixa do celular (descrição da NAD em 1 linha). Cabeçalho da tabela continua 48px.',s:[T('Lista de empenhos','#tela/k-2.10'),T('Lista de liquidações','#tela/k-2.12'),T('Lista de pagamentos','#tela/k-3.1.1'),T('Especificação da Receita','#tela/p-receita')]},
+  {k:'alt',t:'Confirmar anulação em vermelho',f:'O botão que confirma uma ação sem volta é vermelho #B91C1C com texto branco: Excluir na barra de confirmação e Confirmar anulação no painel de anulação (empenho, liquidação e pagamento). O vermelho fica só para erro que bloqueia e para confirmar ação sem volta. O botão que abre o fluxo (Anular, Excluir no menu) continua neutro.',s:[T('Anular empenho','#tela/k-2.10/4146')]}]},
  {d:'09/12/2026',items:[
   {k:'alt',t:'Celular: botões do cabeçalho na linha do título',f:'Até 599px, os botões ao lado do título (ação principal, Voltar) viram só ícone, 40 × 40px, na mesma linha do título. O nome continua no texto do botão para leitor de tela. Telas com trilha (breadcrumb) não mudam.',s:[T('Início do sistema','#central'),T('Política de Privacidade','#privacidade'),T('Sobre','#sobre'),T('Aviso (decreto)','#aviso/3')]},
   {k:'cor',t:'Celular: cartões de favoritos sem quebra',f:'Dois por linha, todos da mesma altura. Nome em até 2 linhas; código e grupo numa linha só ("2.10 · Orçamentário"), cortados com reticências. Nunca truncar o nome no meio da primeira linha.',s:[T('Início do sistema','#central')]},
